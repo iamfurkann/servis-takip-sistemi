@@ -1,0 +1,6 @@
+.DS_Store
+/config/database.php
+.env
+.env.*
+*.log
+*.sql.gz
