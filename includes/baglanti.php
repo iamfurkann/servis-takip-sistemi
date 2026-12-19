@@ -1,4 +1,5 @@
 <?php
+date_default_timezone_set('Europe/Istanbul');
 
 set_exception_handler(function ($hata) {
     error_log('Uygulama hatası: ' . get_class($hata) . ' / ' . $hata->getCode());
@@ -25,3 +26,4 @@ if (!is_array($ayarlar) || empty($ayarlar['parola']) || ($ayarlar['kullanici'] ?
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 $baglanti = new mysqli($ayarlar['sunucu'], $ayarlar['kullanici'], $ayarlar['parola'], $ayarlar['veritabani'], $ayarlar['port']);
 $baglanti->set_charset('utf8mb4');
+$baglanti->query("SET time_zone = '+03:00'");

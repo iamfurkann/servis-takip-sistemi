@@ -1,0 +1,6 @@
+# Apache'de proje klasörü yanlışlıkla web köküne konursa özel dosyaları engelle.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(config|sql|docs|includes|\.git)(/|$) - [F,L,NC]
+    RewriteRule ^(aylik_borc\.php|yonetici_olustur\.php|README\.md|\.gitignore)(/|$) - [F,L,NC]
+</IfModule>
