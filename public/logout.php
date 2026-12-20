@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/../includes/functions.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
@@ -7,7 +7,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit('Çıkış yapmak için paneldeki Çıkış yap düğmesini kullanın.');
 }
 csrf_kontrol();
-
+$hedef = isset($_SESSION['veli_id']) ? 'veli_giris.php' : 'login.php';
 $_SESSION = [];
 $cerez = session_get_cookie_params();
 setcookie(session_name(), '', [
@@ -18,5 +18,5 @@ setcookie(session_name(), '', [
     'samesite' => $cerez['samesite'],
 ]);
 session_destroy();
-header('Location: login.php');
+header('Location: ' . $hedef);
 exit;

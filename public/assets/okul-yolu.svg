@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 430">
+  <defs>
+    <clipPath id="gok"><path d="M26 319C15 227 67 167 124 153C148 70 243 16 331 51C441 -7 576 65 565 181C606 207 624 264 609 319Z"/></clipPath>
+    <g id="agac">
+      <path fill="#458777" d="M0 0C-36 0-14-84 0-84S36 0 0 0Z"/>
+      <path fill="#266559" d="M0-84C14-84 36 0 0 0Z"/>
+      <path stroke="#184b47" stroke-linecap="round" stroke-width="4" d="M0-37V9m0-29 9-10"/>
+    </g>
+    <g id="teker">
+      <circle r="29" fill="#153347"/>
+      <circle r="20" fill="#29485b"/>
+      <circle r="14" fill="#c4d6d9"/>
+      <circle r="8" fill="#819da8"/>
+      <circle r="4" fill="#f5f9f5"/>
+    </g>
+    <g id="cam">
+      <rect width="46" height="53" rx="6" fill="#12394b"/>
+      <rect x="4" y="4" width="38" height="45" rx="3" fill="#3e6677"/>
+      <path d="M5 5h25L5 33Z" fill="#5a8192"/>
+      <path fill="#234456" d="M9 49v-8q0-7 6-7h10q6 0 6 7v8Z"/>
+      <path stroke="#163b4c" stroke-width="2" d="M3 18h40"/>
+    </g>
+    <g id="pencere">
+      <rect width="24" height="34" fill="#fffff3"/>
+      <rect x="3" y="3" width="18" height="27" fill="#467389"/>
+      <path d="M12 3v28M3 11h18" stroke="#fff5d8" stroke-width="2"/>
+      <path d="M-2 34h28" stroke="#bd6b45" stroke-width="3"/>
+    </g>
+  </defs>
+  <g clip-path="url(#gok)">
+    <path fill="#d7ecec" d="M0 0h640v340H0z"/>
+    <circle cx="232" cy="117" r="49" fill="#ffce59"/>
+    <path fill="#fffaed" d="M43 165q2-22 32-24q14-51 62-23q23-4 33 15q30-4 37 32ZM410 100q3-14 23-14q13-36 47-11q26-1 32 25Z"/>
+    <path fill="#9fcac4" d="m0 236 84-48q31-23 64-9l32 14 88-41q28-12 62 7l58 33 120-13 132 35v110H0Z"/>
+    <path fill="#7eb6b0" d="M0 224q60-25 112 1l56-13 71-21q20-4 37 5l93 34 102-68 169 41v130H0Z"/>
+    <path fill="#67a8b3" d="M0 236h350v98H0Z"/>
+    <path stroke="#e2efdd" stroke-width="3" stroke-linecap="round" d="M80 251h93m37-7h43M28 267h172"/>
+    <path fill="#85b58b" d="M0 275q130-34 288-12t352-18v83H0Z"/>
+  </g>
+  <path d="M111 101q10-3 15 6 4-13 15-13m141-56q12 0 16 9 5-12 15-12m-35 58q7-1 11 5 4-8 11-7" fill="none" stroke="#355764" stroke-width="3" stroke-linecap="round"/>
+  <use href="#agac" transform="translate(287 286) scale(1.4)"/>
+  <use href="#agac" transform="translate(546 309) scale(1.75)"/>
+  <use href="#agac" transform="translate(584 306) scale(1.15)"/>
+  <path fill="#f4b77e" d="M307 173h209v133H307Z"/>
+  <path fill="#da8856" d="M516 173h13v133h-13z"/>
+  <path fill="#b74c36" d="m294 178 23-33h192l30 33Z"/>
+  <path fill="#883f31" d="M296 177h240v6H296z"/>
+  <use href="#pencere" x="315" y="195"/><use href="#pencere" x="349" y="195"/>
+  <use href="#pencere" x="448" y="195"/><use href="#pencere" x="482" y="195"/>
+  <use href="#pencere" x="315" y="245"/><use href="#pencere" x="349" y="245"/>
+  <use href="#pencere" x="448" y="245"/><use href="#pencere" x="482" y="245"/>
+  <path fill="#ffda9c" d="M369 306V156l42-35 41 35v150Z"/>
+  <path stroke="#254956" stroke-width="3" d="M410 123V63"/>
+  <path fill="#d94639" d="M411 64q13-6 25 0t23 0v28q-11 6-23 0t-25 0Z"/>
+  <circle fill="white" cx="431" cy="77" r="8"/><circle fill="#d94639" cx="434" cy="77" r="6.5"/>
+  <path fill="white" d="m440 74 1 3 3 1-3 1v3l-2-2-3 1 1-3-1-3 3 1Z"/>
+  <path d="m357 164 54-45 53 45" fill="none" stroke="#9b4735" stroke-linejoin="round" stroke-width="10"/>
+  <circle cx="411" cy="172" r="18" fill="#fffcf0" stroke="#254956" stroke-width="4"/>
+  <path stroke="#254956" stroke-width="3" fill="none" stroke-linecap="round" d="M411 161v11l-8 4"/>
+  <rect x="390" y="238" width="43" height="66" rx="3" fill="#345062"/>
+  <path stroke="#ffeac0" stroke-width="2" d="M411 238v68"/>
+  <path fill="#a14d37" d="M382 229h57v9h-57z"/>
+  <path fill="#619d73" d="M16 313Q30 276 54 288q18-45 51-9 30-14 53 21l290 5q22-33 48-14 10-33 43-16 18-6 32 12 36-12 52 26Z"/>
+  <use href="#agac" transform="translate(69 307) scale(1.34)"/>
+  <path d="M24 315h591" stroke="#4f846c" stroke-linecap="round" stroke-width="7"/>
+  <path d="M8 324h619" stroke="#becdc2" stroke-linecap="round" stroke-width="9"/>
+  <path d="M14 332h605l20 47H0Z" fill="#d2d8cf"/>
+  <path d="M2 378h636" stroke="#9baea7" stroke-width="3" stroke-linecap="round"/>
+  <path stroke="white" stroke-dasharray="42 27" stroke-width="5" d="M14 364h611"/>
+  <path stroke="#92ab9d" stroke-width="4" stroke-linecap="round" d="M108 395h56m10 0h12m282-1h66"/>
+  <g transform="translate(552 224)">
+    <rect x="-3" y="0" width="6" height="105" fill="#345569"/>
+    <rect x="-13" y="99" width="26" height="6" rx="2" fill="#284657"/>
+    <rect x="-22" y="-26" width="44" height="52" rx="6" fill="#27536d"/>
+    <rect x="-18" y="-22" width="36" height="44" rx="4" fill="#f7f7ed"/>
+    <rect x="-12" y="-14" width="24" height="27" rx="5" fill="#29556c"/>
+    <rect x="-9" y="-10" width="18" height="11" rx="2" fill="#f8edcb"/>
+    <path stroke="#29556c" stroke-width="4" d="M-8 10v6m16-6v6"/>
+    <g fill="#ffce54"><circle cx="-7" cy="7" r="2"/><circle cx="7" cy="7" r="2"/></g>
+  </g>
+  <ellipse cx="302" cy="370" rx="203" ry="10" fill="#637e7d" opacity=".34"/>
+  <g stroke-linejoin="round">
+    <path d="M113 341V228q0-26 27-26h242q26 0 37 22l21 52 28 7q22 4 22 26v32Z" fill="#ffbd2e" stroke="#193747" stroke-width="4"/>
+    <path d="M118 224q0-16 22-16h240q17 0 26 13H125Z" fill="#ffe094"/>
+    <path d="M116 229h262v58H116z" fill="#193747"/>
+    <use href="#cam" x="121" y="230"/><use href="#cam" x="171" y="230"/><use href="#cam" x="221" y="230"/><use href="#cam" x="271" y="230"/>
+    <path d="M325 230h44v107h-44Z" fill="#285063" stroke="#16364a" stroke-width="5"/>
+    <path stroke="#143344" stroke-width="3" d="M347 231v105M326 290h43"/>
+    <path fill="#698d98" d="M329 235h16l-16 31Zm20 0h16l-16 31Z"/>
+    <path d="M381 226h33l21 51h-54Z" fill="#598393" stroke="#153649" stroke-width="5"/>
+    <path fill="#85a8b2" d="M385 230h20l-20 33Z"/>
+    <path d="M420 255h19v14" stroke="#153649" stroke-width="4" fill="none"/>
+    <rect x="435" y="253" width="11" height="19" rx="4" fill="#153649"/>
+    <path fill="#e99b1e" d="M114 322h208v22H114zm258 0h118v22H372z"/>
+    <path d="M114 297h207m54 0h46" stroke="#223e4d" stroke-width="5"/>
+    <rect x="215" y="304" width="100" height="18" rx="3" fill="#1a3b4c"/>
+    <text x="265" y="317" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle" font-size="11" letter-spacing=".7" fill="#fff8de">OKUL SERVİSİ</text>
+    <rect x="115" y="306" width="11" height="17" rx="2" fill="#c34c39"/>
+    <rect x="465" y="304" width="24" height="13" rx="4" fill="#fffbdd" stroke="#203b4b" stroke-width="2"/>
+    <path stroke="#1b3949" stroke-width="10" stroke-linecap="round" d="M111 341h380"/>
+    <use href="#teker" x="178" y="342"/><use href="#teker" x="418" y="342"/>
+    <path d="M142 341a36 36 0 0 1 72 0m168 0a36 36 0 0 1 72 0" fill="none" stroke="#183649" stroke-width="4"/>
+    <rect x="135" y="212" width="14" height="6" rx="3" fill="#e16137"/>
+    <rect x="364" y="212" width="14" height="6" rx="3" fill="#e16137"/>
+  </g>
+</svg>
