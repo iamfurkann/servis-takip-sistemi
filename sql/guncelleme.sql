@@ -1,4 +1,3 @@
--- Mevcut dört tablo ve içindeki kayıtlar değiştirilmez.
 CREATE TABLE IF NOT EXISTS islem_kilidi (id INT PRIMARY KEY) ENGINE=InnoDB;
 INSERT IGNORE INTO islem_kilidi (id) VALUES (1);
 

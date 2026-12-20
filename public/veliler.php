@@ -61,7 +61,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         $sorgu->execute();
         $_SESSION['basari'] = $islem === 'duzenle' ? 'Veli bilgileri güncellendi.' : 'Veli kaydı eklendi.';
-        // Yenileme, başarılı formu tekrar göndermesin.
         header('Location: ' . $liste_adresi, true, 303);
         exit;
     }

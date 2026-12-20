@@ -15,7 +15,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!donem_gecerli($donem) || !donem_gecerli($islem_donemi)) {
             throw new DomainException('Geçerli bir dönem seçin.');
         }
-        // Formun gönderildiği ay, listede gösterilen ayla aynı olmalı.
         if (!isset($_GET['donem']) || $islem_donemi !== $donem || isset($_GET['ay_sec'])) {
             throw new DomainException('İşlem dönemi açık olan ayla uyuşmuyor. Dönemi yeniden görüntüleyin.');
         }

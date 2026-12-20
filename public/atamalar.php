@@ -103,7 +103,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     throw new DomainException('Pasif kayıtların ataması uzatılamaz.');
                 }
             }
-            // Bir gün için bir gidiş ve bir dönüş ataması olabilir.
             $cakisma = $baglanti->execute_query('SELECT a.id
                 FROM atamalar a
                 JOIN hizmetler h ON h.id = a.hizmet_id

@@ -1,4 +1,3 @@
-// PHP tüm hataları üstte listeler. Alanı belli olanları ilgili kutunun altına taşı.
 const hataKutusu = document.querySelector('.mesaj.hata');
 if (hataKutusu) {
     for (const mesaj of hataKutusu.querySelectorAll('p[data-alan]')) {
@@ -60,7 +59,6 @@ if (menuDugmesi) {
 
 const donem = document.querySelector('.donem-secimi #donem');
 if (donem && document.getElementById('borc-olustur')) {
-    // Ay değiştirilince ekranda hâlâ eski ayın kayıtları bulunur.
     function donemiKontrolEt() {
         const degisti = donem.value !== donem.defaultValue;
         document.getElementById('donem-uyarisi').hidden = !degisti;
@@ -115,7 +113,6 @@ if (hizmet) {
     secenekleriGoster();
 }
 
-// Uzun seçimlerde telefonda kesilen güzergâh ve tarihleri de göster.
 for (const alan of document.querySelectorAll('#hizmet_id, #sefer_id, #tarife_id')) {
     const bilgi = document.createElement('small');
     alan.after(bilgi);

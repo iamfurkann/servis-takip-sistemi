@@ -38,7 +38,6 @@ CREATE TABLE IF NOT EXISTS ogrenciler (
     CONSTRAINT ogrenci_velisi FOREIGN KEY (veli_id) REFERENCES veliler(id) ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_turkish_ci;
 
--- Mevcut dört tablo ve içindeki kayıtlar değiştirilmez.
 CREATE TABLE IF NOT EXISTS islem_kilidi (id INT PRIMARY KEY) ENGINE=InnoDB;
 INSERT IGNORE INTO islem_kilidi (id) VALUES (1);
 

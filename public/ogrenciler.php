@@ -85,7 +85,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $aranan = '%' . str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $arama) . '%';
-// Sayı ve liste aynı filtreleri kullansın.
 $kosul = " WHERE (ogrenciler.ad_soyad LIKE ? ESCAPE '!' OR ogrenci_no LIKE ? ESCAPE '!')
     AND (? = 0 OR okul_id = ?) AND (? = 0 OR veli_id = ?)";
 $degerler = [$aranan, $aranan, $okul_filtresi, $okul_filtresi, $veli_filtresi, $veli_filtresi];

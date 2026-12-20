@@ -1,7 +1,6 @@
 <?php
 require_once __DIR__ . '/kurallar.php';
 
-// Ödemeleri önce borç başına toplarız. Birden fazla ödeme borç tutarını çoğaltmaz.
 $borc_sorgusu = "SELECT b.*, o.ad_soyad, o.ogrenci_no, k.okul_adi,
     COALESCE(p.odenen, 0) AS odenen, b.tutar - COALESCE(p.odenen, 0) AS kalan
     FROM borclar b
@@ -17,7 +16,6 @@ function donem_gecerli($donem)
     return tarih_gecerli($donem . '-01');
 }
 
-// Henüz borcu olmayan öğrencileri, o aya denk gelen hizmetleriyle getirir.
 function donem_hizmetleri($baglanti, $donem)
 {
     $ilk = $donem . '-01';
@@ -59,7 +57,6 @@ function aylik_borc_olustur($baglanti, $donem)
     try {
         $ogrenciler = donem_hizmetleri($baglanti, $donem);
         foreach ($ogrenciler as $ogrenci_id => $hizmetler) {
-            // Kısmi ay veya ay içi değişiklik için yönetici tutarı kendisi onaylar.
             if (!tam_ay($hizmetler, $donem)) {
                 $inceleme++;
                 continue;

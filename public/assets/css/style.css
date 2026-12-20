@@ -261,7 +261,6 @@ details[open] summary { margin-bottom: 12px; }
 td small { display: block; }
 .kutu, .mesaj, .ust-bolum { overflow-wrap: anywhere; }
 
-/* Yönetim panelindeki kayıt ve arama formları */
 .yonetim .buton .simge { width: 17px; height: 17px; stroke-width: 2; }
 .yonetim input[readonly] { background: var(--zemin); color: var(--ikincil-metin); }
 input::placeholder, textarea::placeholder { color: var(--ikincil-metin); opacity: 1; }
@@ -284,7 +283,6 @@ input::placeholder, textarea::placeholder { color: var(--ikincil-metin); opacity
 .donem-secimi [hidden] { display: none; }
 .donem-secimi .arama-formu { flex: 1 1 320px; max-width: 410px; margin: 0; }
 
-/* Tablo satırları ve işlemler */
 .sayfalama {
     display: flex;
     align-items: center;
@@ -339,7 +337,6 @@ input::placeholder, textarea::placeholder { color: var(--ikincil-metin); opacity
 .durum-formu .basvuru-durum { flex: 1 0 145px; }
 .yonetim .bos-liste { padding: 24px 16px; border: 1px dashed #c3d2cf; border-radius: 8px; text-align: center; }
 
-/* Borç, ödeme ve raporlar */
 .borc-bilgisi:not([hidden]) {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
@@ -385,7 +382,6 @@ input::placeholder, textarea::placeholder { color: var(--ikincil-metin); opacity
 .rapor-menu a:hover { border-color: var(--yesil); }
 .rapor-menu a[aria-current] { background: var(--yesil); border-color: var(--yesil); color: var(--beyaz); }
 
-/* Veli paneli */
 .veli-alani main, .veli-alani #ana-menu a { overflow-wrap: anywhere; }
 .veli-alani section { scroll-margin-top: 20px; }
 .veli-alani .cocuk-sec { display: none; }
@@ -426,7 +422,6 @@ input::placeholder, textarea::placeholder { color: var(--ikincil-metin); opacity
 .eski-hizmetler { margin-top: 16px; }
 .eski-hizmetler .hizmet-ozet { font-size: .9375rem; padding-top: 10px; margin-top: 10px; }
 
-/* Menü açıkken de form ve tabloya kalan genişliği esas al. */
 @media screen {
     .yonetim section.kutu { container-type: inline-size; }
 }

@@ -7,7 +7,6 @@ if (empty($_SESSION['veli_id']) || isset($_SESSION['yonetici_id'])) {
 }
 require_once __DIR__ . '/baglanti.php';
 
-// Veli kimliği adres çubuğundan alınmaz. Her istekte hesabın erişimini kontrol ederiz.
 $veli_id = $_SESSION['veli_id'];
 $veli = $baglanti->execute_query('SELECT v.ad_soyad
     FROM veli_hesaplari h JOIN veliler v ON v.id = h.veli_id

@@ -26,7 +26,6 @@ function para($kurus)
 function islem_baslat($baglanti)
 {
     $baglanti->begin_transaction();
-    // İki yönetici son koltuğu veya aynı borcu aynı anda değiştirmesin.
     if (!$baglanti->query('SELECT id FROM islem_kilidi WHERE id = 1 FOR UPDATE')->num_rows) {
         $baglanti->rollback();
         throw new RuntimeException('İşlem kilidi eksik.');
@@ -36,7 +35,6 @@ function islem_baslat($baglanti)
 function sefer_dolulugu($baglanti, $sefer_id, $haric = 0, $baslangic = '', $bitis = '')
 {
     $kayitlar = $baglanti->execute_query('SELECT baslangic, bitis FROM atamalar WHERE sefer_id = ? AND id <> ?', [$sefer_id, $haric]);
-    // Aynı gün birlikte yolculuk edenleri say. Bitiş günü de koltuk doludur.
     $olaylar = [];
     foreach ($kayitlar as $kayit) {
         $olaylar[$kayit['baslangic']] = ($olaylar[$kayit['baslangic']] ?? 0) + 1;

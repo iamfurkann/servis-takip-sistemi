@@ -112,7 +112,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
             }
             if ($kayit['aktif'] === '1') {
-                // Bir seferin bittiği saatte diğeri başlayabilir.
                 $cakisma = $baglanti->execute_query('SELECT id
                     FROM seferler
                     WHERE id <> ?

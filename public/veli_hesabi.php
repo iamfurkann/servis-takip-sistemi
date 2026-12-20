@@ -18,7 +18,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $islem = metin($_POST['islem'] ?? '');
     if ($hesap_var && in_array($islem, ['kapat', 'ac'], true)) {
         $aktif = $islem === 'ac' ? 1 : 0;
-        // Eski oturum, hesap yeniden açılsa bile geçerli kalmasın.
         $baglanti->execute_query('UPDATE veli_hesaplari SET aktif = ?, oturum_surumu = oturum_surumu + 1
             WHERE veli_id = ?', [$aktif, $veli_id]);
         $_SESSION['basari'] = $aktif ? 'Veli erişimi açıldı.' : 'Veli erişimi kapatıldı.';

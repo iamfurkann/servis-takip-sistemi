@@ -17,7 +17,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $hesap = $baglanti->execute_query('SELECT veli_id, sifre, oturum_surumu
             FROM veli_hesaplari WHERE kullanici_adi = ? AND aktif = 1', [$kullanici_adi])->fetch_assoc();
         if ($hesap && password_verify($sifre, $hesap['sifre'])) {
-            // Aynı tarayıcıda önceki yönetici oturumu yetki taşımamalı.
             $_SESSION = [];
             session_regenerate_id(true);
             $_SESSION['veli_id'] = $hesap['veli_id'];

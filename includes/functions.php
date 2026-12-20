@@ -33,7 +33,6 @@ function metin($deger)
     return is_string($deger) ? trim($deger) : '';
 }
 
-// Alana ait hata ve varsa yardım yazısı, JavaScript kapalıyken de okunur.
 function hata_bilgisi($hatalar, $alan, $ipucu = '')
 {
     if (isset($hatalar[$alan])) {

@@ -1,5 +1,4 @@
 <?php
-// Toplam kayıt sayısına göre son sayfayı ve atlanacak satır sayısını bul.
 $son_sayfa = max(1, (int) ceil($toplam / 20));
 $sayfa = min($sayfa, $son_sayfa);
 $atla = ($sayfa - 1) * 20;

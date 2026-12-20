@@ -26,7 +26,6 @@ if (isset($_GET['ogrenci'])) {
 
 if ($ogrenci_id) {
     $ogrenci = $cocuklar[$ogrenci_id];
-    // Adresteki öğrenci seçimi tek başına yeterli değildir. Her sorguda veli de eşleşir.
     $bilgiler = [$ogrenci_id, $veli_id];
     $hizmetler = $baglanti->execute_query('SELECT h.id, h.baslangic, h.bitis, h.aktif,
             t.hizmet_turu, t.ucret, g.guzergah_adi

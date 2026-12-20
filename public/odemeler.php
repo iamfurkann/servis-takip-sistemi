@@ -23,7 +23,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $islem = metin($_POST['islem'] ?? '');
     islem_baslat($baglanti);
     try {
-        // Bakiyeyi işlem sırasında yeniden oku. Form açıldıktan sonra başka ödeme gelmiş olabilir.
         $borc = $baglanti->execute_query($borc_sorgusu . ' WHERE b.id = ?', [$borc_id])->fetch_assoc();
         if (!$borc) {
             throw new DomainException('Borç bulunamadı.');
@@ -116,7 +115,6 @@ if ($borc_id) {
     $acik_borclar = $baglanti->execute_query($borc_sorgusu . $kosul . '
         ORDER BY o.ad_soyad, o.id, b.yil, b.ay LIMIT 20 OFFSET ?', [$aranan, ($borc_sayfa - 1) * 20]);
 
-    // Ödeme geçmişinde sayfa değiştirirken borç araması kaybolmasın.
     $filtreler = ['arama' => $arama, 'borc_sayfa' => $borc_sayfa];
 }
 
