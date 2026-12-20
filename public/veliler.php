@@ -5,6 +5,13 @@ require_once __DIR__ . '/../includes/baglanti.php';
 $islem = metin($_GET['islem'] ?? '');
 $id = filter_var($_GET['id'] ?? 0, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) ?: 0;
 $hatalar = [];
+$arama = mb_substr(metin($_GET['arama'] ?? ''), 0, 100);
+$sayfa = sayfa_numarasi();
+$filtreler = ['arama' => $arama];
+$liste_adresi = 'veliler.php?arama=' . urlencode($arama);
+if ($sayfa > 1) {
+    $liste_adresi .= '&sayfa=' . $sayfa;
+}
 $veli = ['ad_soyad' => '', 'telefon' => '', 'eposta' => '', 'adres' => ''];
 
 if ($islem === 'duzenle') {
@@ -55,16 +62,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $sorgu->execute();
         $_SESSION['basari'] = $islem === 'duzenle' ? 'Veli bilgileri güncellendi.' : 'Veli kaydı eklendi.';
         // Yenileme, başarılı formu tekrar göndermesin.
-        header('Location: veliler.php', true, 303);
+        header('Location: ' . $liste_adresi, true, 303);
         exit;
     }
 }
 
-$arama = mb_substr(metin($_GET['arama'] ?? ''), 0, 100);
 $aranan = '%' . str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $arama) . '%';
-$sorgu = $baglanti->prepare("SELECT veliler.*, (SELECT COUNT(*) FROM ogrenciler WHERE veli_id = veliler.id) AS ogrenci_sayisi
-    FROM veliler WHERE ad_soyad LIKE ? ESCAPE '!' ORDER BY ad_soyad, id");
-$sorgu->bind_param('s', $aranan);
+$toplam = (int) $baglanti->execute_query("SELECT COUNT(*) FROM veliler
+    WHERE ad_soyad LIKE ? ESCAPE '!'", [$aranan])->fetch_row()[0];
+require __DIR__ . '/../includes/sayfalama.php';
+$sorgu = $baglanti->prepare("SELECT v.*, h.aktif, (SELECT COUNT(*) FROM ogrenciler WHERE veli_id = v.id) AS ogrenci_sayisi
+    FROM veliler v LEFT JOIN veli_hesaplari h ON h.veli_id = v.id
+    WHERE v.ad_soyad LIKE ? ESCAPE '!' ORDER BY v.ad_soyad, v.id LIMIT 20 OFFSET ?");
+$sorgu->bind_param('si', $aranan, $atla);
 $sorgu->execute();
 $veliler = $sorgu->get_result();
 
@@ -74,11 +84,11 @@ require __DIR__ . '/../includes/header.php';
 ?>
 <p class="aciklama">Veli iletişim bilgilerini kaydedin ve güncelleyin. Aynı veliye birden fazla öğrenci bağlayabilirsiniz.</p>
 <?php if (in_array($islem, ['ekle', 'duzenle'], true)): ?>
-    <section class="kutu">
+    <section class="kutu kayit-formu">
         <h2><?= $islem === 'duzenle' ? 'Veli bilgilerini düzenle' : 'Veli ekle' ?></h2>
         <p class="aciklama">Ad soyad ve telefon zorunludur.</p>
         <?php if ($hatalar): ?><p class="mesaj hata" role="alert">Kayıt yapılamadı. İşaretli alanları kontrol edin.</p><?php endif; ?>
-        <form method="post" action="veliler.php?islem=<?= guvenli($islem) ?><?= $islem === 'duzenle' ? '&amp;id=' . $id : '' ?>">
+        <form method="post">
             <input type="hidden" name="csrf" value="<?= guvenli($_SESSION['csrf']) ?>">
             <div class="form-satiri">
                 <div class="alan">
@@ -104,45 +114,61 @@ require __DIR__ . '/../includes/header.php';
                 <small class="alan-hata" id="adres_hata"><?= guvenli($hatalar['adres'] ?? '') ?></small>
             </div>
             <div class="islemler">
-                <button type="submit" class="buton"><?= $islem === 'duzenle' ? 'Değişiklikleri kaydet' : 'Veliyi kaydet' ?></button>
-                <a class="buton ikincil" href="veliler.php">Vazgeç</a>
+                <button type="submit" class="buton"><?= simge('kaydet') ?> <?= $islem === 'duzenle' ? 'Değişiklikleri kaydet' : 'Veliyi kaydet' ?></button>
+                <a class="buton ikincil" href="<?= guvenli($liste_adresi) ?>">Vazgeç</a>
             </div>
         </form>
     </section>
 <?php endif; ?>
 <section class="kutu">
     <div class="bolum-basligi">
-        <h2>Veli listesi</h2>
-        <a class="buton" href="veliler.php?islem=ekle">Veli ekle</a>
+        <div class="liste-basligi">
+            <h2>Veli listesi</h2>
+            <p class="liste-bilgisi"><?= $toplam ?> kayıt listeleniyor.</p>
+        </div>
+        <?php if ($islem !== 'ekle'): ?>
+            <a class="buton" href="<?= guvenli($liste_adresi) ?>&amp;islem=ekle"><?= simge('ekle') ?> Veli ekle</a>
+        <?php endif; ?>
     </div>
     <form method="get" action="veliler.php" class="arama-formu" role="search">
         <div class="alan">
-            <label for="arama">Veli adıyla ara</label>
-            <input id="arama" name="arama" type="search" value="<?= guvenli($arama) ?>" maxlength="100">
+            <label for="arama">Veli adı</label>
+            <input id="arama" name="arama" type="search" placeholder="Ad soyad" value="<?= guvenli($arama) ?>" maxlength="100">
         </div>
-        <button type="submit" class="buton ikincil">Ara</button>
-        <a href="veliler.php">Temizle</a>
+        <div class="filtre-islemleri">
+            <button type="submit" class="buton ikincil"><?= simge('ara') ?> Ara</button>
+            <a href="veliler.php">Temizle</a>
+        </div>
     </form>
-    <p class="liste-bilgisi"><?= guvenli($veliler->num_rows) ?> kayıt listeleniyor.</p>
     <?php if ($veliler->num_rows === 0): ?>
         <p class="bos-liste"><?= $arama !== '' ? 'Aramanıza uygun veli bulunamadı.' : 'Henüz veli kaydı yok. Veli ekle düğmesiyle başlayabilirsiniz.' ?></p>
     <?php else: ?>
         <div class="tablo-alani" role="region" aria-label="Veli listesi" tabindex="0">
             <table>
-                <thead><tr><th scope="col">Ad soyad</th><th scope="col">Telefon</th><th scope="col">E-posta</th><th scope="col">Öğrenci sayısı</th><th scope="col">İşlem</th></tr></thead>
+                <thead><tr><th scope="col">Ad soyad</th><th scope="col">Telefon</th><th scope="col">E-posta</th><th scope="col">Öğrenci sayısı</th><th scope="col">Veli girişi</th><th scope="col">İşlem</th></tr></thead>
                 <tbody>
                 <?php while ($kayit = $veliler->fetch_assoc()): ?>
                     <tr>
-                        <td><?= guvenli($kayit['ad_soyad']) ?></td>
-                        <td><?= guvenli($kayit['telefon']) ?></td>
-                        <td><?= guvenli($kayit['eposta'] ?? '—') ?></td>
-                        <td><?= guvenli($kayit['ogrenci_sayisi']) ?></td>
-                        <td><a href="veliler.php?islem=duzenle&amp;id=<?= guvenli($kayit['id']) ?>" aria-label="<?= guvenli($kayit['ad_soyad']) ?> bilgilerini düzenle">Düzenle</a></td>
+                        <td data-alan="Ad soyad"><?= guvenli($kayit['ad_soyad']) ?></td>
+                        <td data-alan="Telefon"><?= guvenli($kayit['telefon']) ?></td>
+                        <td data-alan="E-posta"><?= guvenli($kayit['eposta'] ?? '—') ?></td>
+                        <td data-alan="Öğrenci sayısı"><a href="ogrenciler.php?veli=<?= (int) $kayit['id'] ?>"><?= (int) $kayit['ogrenci_sayisi'] ?> öğrenci<span class="ekran-okuyucu"> · <?= guvenli($kayit['ad_soyad']) ?></span></a></td>
+                        <td data-alan="Veli girişi">
+                            <a href="veli_hesabi.php?veli=<?= (int) $kayit['id'] ?>"><?= $kayit['aktif'] === null ? 'Hesap aç' : 'Hesabı yönet' ?><span class="ekran-okuyucu"> · <?= guvenli($kayit['ad_soyad']) ?></span></a>
+                            <?php if ($kayit['aktif'] !== null): ?><small><span class="durum <?= $kayit['aktif'] ? 'aktif' : '' ?>"><?= $kayit['aktif'] ? 'Açık' : 'Kapalı' ?></span></small><?php endif; ?>
+                        </td>
+                        <td data-alan="İşlem">
+                            <a class="duzenle" href="<?= guvenli($liste_adresi) ?>&amp;islem=duzenle&amp;id=<?= guvenli($kayit['id']) ?>"
+                                aria-label="Düzenle · <?= guvenli($kayit['ad_soyad'] . ' / ' . $kayit['telefon']) ?>">
+                                <?= simge('duzenle') ?> Düzenle
+                            </a>
+                        </td>
                     </tr>
                 <?php endwhile; ?>
                 </tbody>
             </table>
         </div>
     <?php endif; ?>
+    <?php sayfa_baglantilari($sayfa, $son_sayfa, $filtreler); ?>
 </section>
 <?php require __DIR__ . '/../includes/footer.php'; ?>
