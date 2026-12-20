@@ -33,6 +33,22 @@ function metin($deger)
     return is_string($deger) ? trim($deger) : '';
 }
 
+// Alana ait hata ve varsa yardım yazısı, JavaScript kapalıyken de okunur.
+function hata_bilgisi($hatalar, $alan, $ipucu = '')
+{
+    if (isset($hatalar[$alan])) {
+        $aciklama = trim($ipucu . ' ' . $alan . '-hata');
+        return 'aria-invalid="true" aria-describedby="' . guvenli($aciklama) . '"';
+    }
+    return $ipucu === '' ? '' : 'aria-describedby="' . guvenli($ipucu) . '"';
+}
+
+function sayfa_numarasi($alan = 'sayfa')
+{
+    $sayi = filter_var($_GET[$alan] ?? 1, FILTER_VALIDATE_INT);
+    return max(1, (int) $sayi);
+}
+
 function csrf_kontrol()
 {
     $gelen_token = $_POST['csrf'] ?? '';
