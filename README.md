@@ -1,71 +1,73 @@
 # Öğrenci Servis Taşıma Takip Sistemi
 
-PHP ve MySQL ile hazırlanmış ders projesi. İlk aşamada yönetici girişi, ana panel, öğrenci ve veli ekleme, listeleme, güncelleme ve arama bulunur. Öğrenciler okula göre filtrelenebilir. Silme ve servis hizmeti işlemleri bu aşamada yoktur.
+Öğrenci ve veli kayıtlarını, servis planını, aylık borçları ve ödemeleri yöneten PHP ders projesi. PHP 8.2 veya üstü (MySQLi, mysqlnd, mbstring) ve MySQL 8.0.16 veya üstü gerekir. Komutları proje klasöründe çalıştırın.
 
-## Kurulum
+## Mevcut kurulumu güncelleme
 
-PHP 8.2+ (mysqli ve mbstring) ve MySQL 8.4 gerekir. Mevcut kurulum yeterlidir.
+Önce veritabanının yedeğini proje dışında saklayın. Aşağıdaki komutu tablo oluşturma yetkisi olan bir hesapla bir kez çalıştırın.
 
 ```bash
-cd /Users/esadfurkanduman/servis-php
+mysql -u root -p servis_takip < sql/guncelleme.sql
+```
+
+Bu dosya eksik tabloları ekler. Eski kayıtlar, bağlantı ayarları ve yönetici hesabı korunur. Güncellemeyi yaptıysanız doğrudan çalıştırma bölümüne geçin.
+
+## Sıfırdan kurulum
+
+```bash
+mysql -u root -p < sql/database.sql
 MYSQL_HISTFILE=/dev/null mysql -u root -p
 ```
 
-MySQL ekranında aşağıdaki komutları çalıştırın. Parola yer tutucusunu kendi güçlü parolanızla değiştirin; gerçek parolayı bu dosyaya yazmayın.
+MySQL ekranında örnek parola alanını değiştirin. Mevcut bir uygulama hesabınız varsa yalnızca yetkilerini kontrol edin.
 
 ```sql
-SOURCE sql/database.sql;
-SOURCE sql/ornek_veriler.sql;
-CREATE USER 'servis_kullanici'@'127.0.0.1' IDENTIFIED BY 'KENDI_GUCLU_PAROLANIZ';
+CREATE USER 'servis_kullanici'@'127.0.0.1' IDENTIFIED BY 'BURAYA_YENI_PAROLA';
 GRANT SELECT, INSERT, UPDATE ON servis_takip.* TO 'servis_kullanici'@'127.0.0.1';
 EXIT;
 ```
-
-Bu isimde kullanıcı zaten varsa yeniden oluşturmayın; mevcut kullanıcı/parolasını kullanın. SQL dosyaları mevcut verileri silmez. `database.sql` dört tabloyu ve ilişkilerini kurar; mevcut tablo yapısını güncellemez. `ornek_veriler.sql` iki kurgusal okul ekler ve tekrar çalıştırıldığında aynı okulları çoğaltmaz.
 
 ```bash
 cp config/database.example.php config/database.php
 chmod 600 config/database.php
 ```
 
-`config/database.php` içindeki `parola` değerini, oluşturduğunuz veritabanı kullanıcısının parolasıyla doldurun. Bu özel dosya Git tarafından yok sayılır ve web kökünün dışındadır. Uygulama root kullanıcısıyla bağlanmaz.
+`config/database.php` içine uygulama hesabının bağlantı bilgilerini yazın. Bu dosya Git dışında tutulur. Uygulamada root kullanılmaz. İsterseniz iki kurgusal okul için `sql/ornek_veriler.sql` dosyasını içe aktarın.
 
-## Yönetici ve çalıştırma
+İlk yönetici için terminalde `php yonetici_olustur.php` çalıştırın. Şifre en az 12 karakter ve en çok 72 bayt olmalıdır. Betik mevcut hesabı değiştirmez.
+
+## Çalıştırma ve kullanım
 
 ```bash
-php yonetici_olustur.php
 php -S localhost:8000 -t public
 ```
 
-İlk komut ad soyad, kullanıcı adı ve şifre ister. Şifre terminalde görünmez; en az 12 karakter, en fazla 72 bayt olmalıdır. Betik yalnızca terminalde çalışır; bir yönetici varsa ikinci hesap oluşturmaz ve eski hesabı değiştirmez. Hazır hesap/parola yoktur.
+- [Ana site](http://localhost:8000/) herkese açıktır. Servis başvuruları yönetici panelindeki **Başvurular** sayfasına düşer. Başvuru tek başına hesap açmaz.
+- [Yönetici girişi](http://localhost:8000/login.php) ile yönetim paneline girin. Okul, veli ve öğrenci kayıtlarını oluşturun. **Veliler → Hesap aç** bölümünde bağlı öğrencileri kontrol edin ve veliye ayrı bir kullanıcı adı ve şifre verin. **Hesabı yönet** üzerinden şifreyi yenileyebilir veya erişimi kapatabilirsiniz.
+- [Veli girişi](http://localhost:8000/veli_giris.php) sonrasında veli, çocuğunun adını seçerek seferlerini, borçlarını ve ödemelerini görür. Kayıtları değiştiremez. Aynı tarayıcıda diğer hesap türüne giriş yapıldığında önceki oturum kapanır.
 
-Tarayıcıda [localhost:8000](http://localhost:8000) adresini açın. Önce veli, sonra öğrenci ekleyin. Telefonu 0 ile başlayan, boşluksuz 11 rakam olarak yazın. Öğrenci numarası pozitif rakamlardan oluşur; başındaki sıfırlar kaldırılır.
+Araç, şoför, güzergâh ve durak ekleyin. Durak sırasını belirleyip seferi açın. Güzergâha tarife tanımlayın, öğrenciye hizmet ekleyin ve her yön için ayrı atama yapın.
 
-## Dosyalar ve veritabanı
+- Panelden bu ayın, **Aylık borçlar** sayfasından seçilen ayın borçlarını oluşturabilirsiniz. Terminalde bu ay için `php aylik_borc.php`, örneğin Aralık 2026 için `php aylik_borc.php 2026-12` çalıştırın.
+- Tam ay aktif hizmette tarife tutarı borca kaydedilir. Vade günü o ayda yoksa ayın son günü kullanılır. Kısmi aylar, pasif hizmetler ve ay içi tarife değişiklikleri yönetici incelemesine kalır.
+- Hizmeti sonlandırırken önce atamaların, sonra hizmetin bitiş tarihini düzenleyin. Son gün hizmete dahildir. Yeni fiyat için yeni tarife açın. Geçmiş borçlar kendiliğinden değişmez.
+- **Ödemeler** bölümünde kısmi tahsilat girebilirsiniz. Yanlış ödemeyi gerekçeyle iptal edip doğru tutarı kaydedin. Borç düzeltmeleri ve iptaller geçmişte görünür.
 
-- `public/`: giriş, çıkış, panel, öğrenci/veli sayfaları ve CSS/JavaScript.
-- `includes/`: ortak görünüm, oturum, bağlantı ve üç küçük yardımcı fonksiyon.
-- `config/`: bağlantı ayarları ve parolasız örneği.
-- `sql/`: tablo kurulumu ve örnek okullar.
-- `yonetici_olustur.php`: ilk yönetici hesabının terminalden oluşturulması.
-- `docs/`: önceki proje raporları.
+## Hosting
 
-`yoneticiler` giriş bilgilerini, `okullar` okul adlarını, `veliler` iletişim bilgilerini, `ogrenciler` kimlik ve okul bilgilerini tutar. Bir okulun ve bir velinin birden fazla öğrencisi olabilir. `ogrenciler.okul_id` ve `ogrenciler.veli_id` foreign key alanlarıdır. `UNIQUE (okul_id, ogrenci_no)` aynı okulda aynı numaranın tekrarını engeller. Bağlı öğrencisi olan veli/okul silinemez.
+1. PHP ve MySQL destekli hosting panelinde veritabanı ve kullanıcı oluşturun. phpMyAdmin'de bu veritabanını seçin. Yeni kurulumda `database.sql` dosyasını ilk `CREATE TABLE` satırından itibaren içe aktarın. Mevcut kurulumda yalnızca `guncelleme.sql` kullanın. Yerel demo hesaplarını ve verilerini sunucuya taşımayın.
+2. Web kökünü **public/** olarak ayarlayın. Kök sabit ise `public/` içeriğini `public_html/` içine, `config/`, `includes/` ve terminal betiklerini onunla aynı üst klasöre koyun. `docs/`, `sql/`, yedekler ve Git klasörünü yayımlamayın.
+3. Sunucuda ayrı bir `config/database.php` hazırlayın. Sunucu adı, port, veritabanı, kullanıcı ve parolayı panelden alın. Uygulama hesabına yalnızca SELECT, INSERT ve UPDATE verin.
+4. İlk yöneticiyi hosting terminalinde proje klasöründen oluşturun. Terminal yoksa boş bir yerel kurulumda aynı betiği çalıştırın ve yalnızca oluşan yönetici satırını güvenli şekilde boş `yoneticiler` tablosuna aktarın.
+5. Alan adını bağlayın, HTTPS'yi açın ve PHP hata gösterimini kapatın. Giriş ve çıkışı deneyin. `/config/database.php`, `/sql/database.sql` ve `/docs/` adresleri 403 veya 404 vermelidir. İsterseniz hosting zamanlayıcısında her ayın ilk günü proje klasöründen `php aylik_borc.php` çalıştırın. GitHub Pages PHP çalıştırmaz.
 
-## Deneme ve kodu anlama
+## Kayıt ve ödeme kontrolleri
 
-1. Oturum açmadan `ogrenciler.php` adresine gidin; giriş ekranına dönmelisiniz. Yanlış şifreyle giriş reddedilmeli, doğru şifreyle panel açılmalıdır.
-2. Kurgusal bir veli ve bu veliye bağlı iki öğrenci ekleyin. Panelde 1 veli ve 2 öğrenci görünmelidir. Veli/öğrenci bilgilerini güncelleyin; ad, numara ve okul filtresini deneyin.
-3. Aynı okul/numarayla tekrar kayıt ve başka öğrencinin numarasına güncelleme engellenmelidir. Hatalı telefon ve eksik alanlar reddedilmelidir.
-4. Çıkış yapın; paneli tekrar açtığınızda giriş istenmelidir.
+- `public/veli_paneli.php` içinde `WHERE o.id = ? AND o.veli_id = ?` koşulu öğrencinin giriş yapan veliye bağlı olmasını sağlar. Öğrenci adres çubuğundan seçilebilir. Veli kimliği yalnızca sunucudaki oturumdan alınır.
+- `public/veliler.php` formu POST ile alır, CSRF anahtarını ve alanları kontrol eder. `prepare`, `bind_param` ve `execute` kullanıcı verisini SQL'den ayırır. Yeni sayfalarda `execute_query` aynı işi tek çağrıda yapar. `guvenli()` metni HTML için hazırlar.
+- `public/atamalar.php` hizmet, sefer ve durak ilişkisini kontrol eder. `includes/kurallar.php` başlangıç gününde bir koltuk ekler, bitişin ertesi günü çıkarır. En yüksek doluluk kapasiteyi aşarsa atama kaydedilmez.
+- `includes/borc.php` her borca ait geçerli ödemeleri `GROUP BY` ve `SUM` ile toplar. `LEFT JOIN` henüz ödeme yapılmayan borçları da gösterir. Kalan tutar borçtan tahsilat çıkarılarak bulunur. `UNIQUE (ogrenci_id, yil, ay)` aynı ayın iki kez borçlandırılmasını engeller.
 
-PHP sözdizimi kontrolü:
+## Raporlar
 
-```bash
-find public includes config -name '*.php' -exec php -l {} \;
-php -l yonetici_olustur.php
-```
-
-Öğrenmek için `veliler.php` içindeki POST → doğrulama → prepare/bind_param/execute → yönlendirme sırasını inceleyin. `s` metin, `i` tamsayı parametresidir. `functions.php` içindeki `guvenli()` HTML çıktısını, `csrf_kontrol()` formun oturuma ait olmasını korur. `login.php` şifreyi `password_verify` ile kontrol edip yönetici bilgisini session'a yazar. Paneldeki `COUNT(*)` kayıtları sayar; `INNER JOIN` öğrencinin okulunu ve velisini birleştirir.
-
-Araç, şoför, güzergâh, durak, sefer, hizmet, tarife, borç ve ödeme modülleri sonraki aşamalara bırakılmıştır. Ücret kuralları kesinleşmeden uygulanmayacaktır.
+Yönetici panelinde güzergâha göre öğrenci listesini, araç doluluğunu, borçlu öğrencileri ve aylık tahsilatı görebilirsiniz. Proje raporları `docs/` klasöründedir.

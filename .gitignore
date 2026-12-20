@@ -1,5 +1,6 @@
 .DS_Store
 /config/database.php
+/docs/*.docx
 .env
 .env.*
 *.log
